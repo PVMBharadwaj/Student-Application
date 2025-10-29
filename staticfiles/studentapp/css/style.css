@@ -1,0 +1,69 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+
+    /* Background image */
+    background: url("/static/images/background.jpg") no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    /* Overlay effect */
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;   /* stays fixed while scrolling */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);  /* adjust 0.5 → lighter/darker overlay */
+    z-index: -1;  /* keeps it behind content */
+}
+
+header {
+    background: rgba(0, 64, 128, 0.9);  /* semi-transparent */
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+nav {
+    background: rgba(0, 102, 204, 0.9);  /* semi-transparent */
+    padding: 10px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #ffcc00;
+}
+
+main {
+    flex: 1; /* pushes footer down */
+    padding: 20px;
+    text-align: center;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+}
+
+footer {
+    text-align: center;
+    padding: 10px;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    position: sticky;
+    bottom: 0;
+}

@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        function updateClock() {
+            const now = new Date();
+            document.getElementById("clock").innerText = now.toLocaleTimeString();
+        }
+        setInterval(updateClock, 1000);
+        window.onload = updateClock;
+    </script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <!-- Navbar -->
+    <nav class="bg-blue-700 text-white p-4 flex justify-between items-center shadow-lg">
+        <div class="text-2xl font-bold">Student Application</div>
+        <ul class="flex space-x-6">
+            <li><a href="{% url 'home' %}" class="hover:text-yellow-300">Home</a></li>
+            <li><a href="{% url 'course_list' %}" class="hover:text-yellow-300">Course</a></li>
+            <li><a href="{% url 'student' %}" class="hover:text-yellow-300">Student</a></li>
+            <li><a href="{% url 'result_list' %}" class="hover:text-yellow-300">Result</a></li>
+            <li><a href="{% url 'view_student_result' %}" class="hover:text-yellow-300">View Student Result</a></li>
+            <li><a href="{% url 'login' %}" class="hover:text-yellow-300">Logout / Exit</a></li>
+        </ul>
+        <!-- Clock -->
+        <div id="clock" class="text-lg font-semibold"></div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="p-6">
+        {% block content %}
+        <!-- Section 1 (Image Left, Text Right) -->
+        <section class="flex flex-col md:flex-row items-center p-10">
+            <div class="md:ml-10 mt-6 md:mt-0">
+                <h2 class="text-2xl font-bold mb-4">About Our Student Application</h2>
+                <p class="text-gray-700 leading-relaxed">
+                    Welcome to our Student Application system! This platform is designed to make student registration,
+                    result management, and course management easier than ever. With a clean interface and seamless
+                    navigation, students and administrators can interact efficiently. Our system helps manage academic
+                    information, provides result analysis, and improves transparency for institutions.
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 2 (Text Left, Image Right) -->
+        <section class="flex flex-col md:flex-row items-center p-10 bg-gray-200">
+            <div class="md:mr-10 mt-6 md:mt-0">
+                <h2 class="text-2xl font-bold mb-4">Why Choose Us?</h2>
+                <p class="text-gray-700 leading-relaxed">
+                    Our platform is highly reliable and built with the latest technology stack including Django, MySQL,
+                    and modern frontend tools. Students can easily register, view their results, and stay updated with
+                    courses. Institutions benefit from simplified administration and reduced paperwork. Security and
+                    scalability are key features of our application, ensuring data safety at all times.
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 3 (Image Left, Text Right) -->
+        <section class="flex flex-col md:flex-row items-center p-10">
+            <div class="md:ml-10 mt-6 md:mt-0">
+                <h2 class="text-2xl font-bold mb-4">Future Vision</h2>
+                <p class="text-gray-700 leading-relaxed">
+                    We aim to integrate advanced features such as AI-based performance analysis, student progress
+                    prediction, and digital certifications. By leveraging cloud-based infrastructure, we ensure
+                    seamless accessibility from anywhere. Our goal is to transform education management into a modern,
+                    automated, and smart experience.
+                </p>
+            </div>
+        </section>
+        {% endblock %}
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white text-center p-6 mt-10">
+        <div class="flex justify-center space-x-6 mb-4">
+            <a href="https://instagram.com" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" class="w-8 h-8"></a>
+            <a href="https://facebook.com" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" class="w-8 h-8"></a>
+            <a href="https://linkedin.com" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" class="w-8 h-8"></a>
+            <a href="https://youtube.com" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/174/174883.png" class="w-8 h-8"></a>
+        </div>
+        <p>Contact us: support@studentapp.com | +91 0000000000</p>
+        <p class="mt-2 text-sm">&copy; 2025 Student Application. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+{% extends 'studentapp/base.html' %}
+{% block content %}
+<h1>STUDENT PAGE</h1>
+
+<h2>Manage Student Details</h2>
+
+<div style="display:flex; gap:40px;">
+    <!-- Left Side: Form -->
+    <div style="width:45%;">
+        <form method="POST">
+            {% csrf_token %}
+            
+            <!-- Explicitly render Class field first -->
+            <p>
+                <label for="id_student_class">Class:</label>
+                {{ form.student_class }}
+            </p>
+            
+            <!-- Render the rest of the fields -->
+            <p>{{ form.roll_number.label_tag }} {{ form.roll_number }}</p>
+            <p>{{ form.name.label_tag }} {{ form.name }}</p>
+            <p>{{ form.email.label_tag }} {{ form.email }}</p>
+            <p>{{ form.gender.label_tag }} {{ form.gender }}</p>
+            <p>{{ form.dob.label_tag }} {{ form.dob }}</p>
+            <p>{{ form.contact_no.label_tag }} {{ form.contact_no }}</p>
+            <p>{{ form.course.label_tag }} {{ form.course }}</p>
+            <p>{{ form.admission_date.label_tag }} {{ form.admission_date }}</p>
+            <p>{{ form.state.label_tag }} {{ form.state }}</p>
+            <p>{{ form.city.label_tag }} {{ form.city }}</p>
+            <p>{{ form.pin_code.label_tag }} {{ form.pin_code }}</p>
+            <p>{{ form.address.label_tag }} {{ form.address }}</p>
+
+            <button type="submit" name="save">Save</button>
+            <button type="submit" name="update">Update</button>
+            <button type="submit" name="delete">Delete</button>
+            <button type="submit" name="clear">Clear</button>
+        </form>
+    </div>
+
+    <!-- Right Side: Table -->
+    <div style="width:55%;">
+        <form method="GET">
+            <input type="text" name="roll_number" placeholder="Search Roll No" value="{{ search_query }}">
+            <button type="submit">Search</button>
+        </form>
+
+        <table border="1" style="margin-top:10px;">
+            <tr>
+                <th>Roll No</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Gender</th>
+                <th>DOB</th>
+                <th>Class</th>
+            </tr>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.roll_number }}</td>
+                <td>{{ student.name }}</td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.gender }}</td>
+                <td>{{ student.dob }}</td>
+                <td>{{ student.student_class.name }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6">No student records found</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+{% endblock %}

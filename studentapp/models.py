@@ -1,38 +1,54 @@
 from django.db import models
 
-#class
 class Class(models.Model):
     name = models.CharField(max_length=100)
-    class_no = models.IntegerField(max_length=100)
 
     def __str__(self):
-        return f"{self.name} ({self.class_no})"
-    
-#course
+        return self.class_name
+
 
 class Course(models.Model):
+    course_name = models.CharField(max_length=100)
+
+    def __str__(self):
+        return self.course_name
+
+
+class Student(models.Model):
+    roll_number = models.CharField(max_length=20, unique=True)
     name = models.CharField(max_length=100)
+    email = models.CharField(max_length=100)
+    gender = models.CharField(max_length=10, choices=[("Male", "Male"), ("Female", "Female")])
+    dob = models.DateField()
+    contact_no = models.CharField(max_length=15)
+
+    # Predefined course choices
+    COURSE_CHOICES = [
+        ("Python", "Python"),
+        ("PHP", "PHP"),
+        ("C", "C"),
+        ("C++", "C++"),
+        ("Java", "Java"),
+        ("AI", "AI"),
+    ]
+    course = models.CharField(max_length=20, choices=COURSE_CHOICES)
+
+    admission_date = models.DateField()
+    state = models.CharField(max_length=50)
+    city = models.CharField(max_length=50)
+    pin_code = models.CharField(max_length=10)
+    address = models.TextField()
 
     def __str__(self):
-        return self.name
+        return f"{self.roll_number} - {self.name}"
 
-#student details
 
-class student(models.Model):
-    name = models.CharField(max_length=100)
-    roll_no = models.CharField(max_length=100, unique=True)
-    student_class = models.ForeignKey(Class, on_delete=models.CASCADE)
-    Course = models.ManyToManyField(Course)
-    
-    def __str__(self):
-        return f"{self.name} ({self.roll_no})"
-    
-#Result
 
-class StudentResult(models.Model):
-    student = models.ForeignKey(student, on_delete=models.CASCADE)
-    course = models.ForeignKey(Course, on_delete=models.CASCADE)
-    marks = models.DecimalField(max_digits=5, decimal_places=2)
+class Result(models.Model):
+    student = models.ForeignKey(Student, on_delete=models.CASCADE)
+    subject = models.CharField(max_length=100)
+    marks = models.IntegerField()
+    grade = models.CharField(max_length=5)
 
     def __str__(self):
-        return f"{self.student.name} - {self.course.name}: {self.marks}"
+        return f"{self.student.name} - {self.subject} ({self.grade})"
